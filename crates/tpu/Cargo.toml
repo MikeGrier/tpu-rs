@@ -39,7 +39,7 @@ globazog = "0.2"
 # Git-aware line-ending detection: pure-Rust gitoxide. `attributes` pulls in
 # gix-filter (eol), gix-attributes, excludes and index support; `sha1`
 # satisfies gix's requirement that at least one hash algorithm be enabled.
-gix = { version = "0.85", default-features = false, features = ["attributes", "sha1"] }
+gix = { version = "0.90", default-features = false, features = ["attributes", "sha1"] }
 
 [target."cfg(windows)".dependencies]
 # MoveFileExW for atomic replace-existing rename in copy_one.
