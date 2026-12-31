@@ -410,8 +410,9 @@ write curated mojibake fixtures, pass `allow_mojibake: true`.
 ### Git worktree encoding and line endings
 
 For files in a Git worktree, TPU automatically discovers the nearest repository
-and resolves `.gitattributes` with gitoxide. `working-tree-encoding` controls
-decoding, strict re-encoding, and BOM policy. `text`/`eol` attributes and
+and resolves `.gitattributes` with gitoxide. Both SHA-1 and SHA-256 Git
+repositories are supported. `working-tree-encoding` controls decoding, strict
+re-encoding, and BOM policy. `text`/`eol` attributes and
 `core.autocrlf` / `core.eol` determine a definite working-tree line ending when
 Git provides one.
 

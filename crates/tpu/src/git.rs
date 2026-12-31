@@ -720,7 +720,7 @@ fn canonicalize_lenient(file: &Path) -> Option<PathBuf> {
 ///
 /// # Pinned to gitoxide internals
 ///
-/// This mirrors private logic in `gix-filter` (as of **gix 0.85**); that
+/// This mirrors private logic in `gix-filter` (as of **gix 0.91**); that
 /// algorithm is not a stability guarantee, so a gix bump could silently change
 /// what git considers "expected".  The integration-style unit tests below init
 /// real repositories and assert the end-to-end expectation, so any divergence
@@ -1016,6 +1016,26 @@ mod tests {
         let p = dir.join(name);
         fs::write(&p, bytes).expect("write file");
         p
+    }
+
+    #[test]
+    fn resolves_attributes_in_sha256_repository() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let options = gix::create::Options {
+            object_hash: Some(gix::hash::Kind::Sha256),
+            ..Default::default()
+        };
+        gix::ThreadSafeRepository::init(dir.path(), gix::create::Kind::WithWorktree, options)
+            .expect("git init --object-format=sha256");
+        fs::write(dir.path().join(".gitattributes"), "*.txt text eol=lf\n")
+            .expect("write .gitattributes");
+        let file = write_file(dir.path(), "sha256.txt", b"content\n");
+
+        let git = GitEol::open(dir.path()).unwrap().unwrap();
+        assert_eq!(
+            git.expected_line_ending(&file).unwrap(),
+            Some(LineEnding::Lf)
+        );
     }
 
     #[test]
